@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoicePizza - Быстрая доставка пиццы</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+
+    
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+
+
+
+        header {
+            background-color: #d32f2f;
+            color: white;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .logo h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .order-btn {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .order-btn:hover {
+            background-color: #f57c00;
+        }
+        
+
+
+
+
+        main {
+            margin-top: 80px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        section:nth-child(even) {
+            background-color: white;
+        }
+        
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #d32f2f;
+            text-align: center;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: #ff9800;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://avatars.mds.yandex.net/get-vertis-journal/3934100/52e2da20-4226-46c6-8bcb-bf48560f7288.jpeg/1600x1600') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 150px 0;
+}
+        
+        .hero h2 {
+            color: white;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+
+
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .menu-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .menu-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .menu-content {
+            padding: 20px;
+        }
+        
+        .menu-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .menu-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price span {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d32f2f;
+        }
+        
+
+        .advantages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .advantage-item {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .advantage-item i {
+            font-size: 48px;
+            color: #ff9800;
+            margin-bottom: 20px;
+        }
+        
+        .advantage-item h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+
+        .order-container {
+            max-width: 600px;
+            margin: 40px auto 0;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .pizza-select {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .pizza-option {
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            text-align: center;
+        }
+        
+        .pizza-option.selected {
+            border-color: #ff9800;
+            background-color: #fff9e6;
+        }
+        
+        .pizza-option h4 {
+            margin-bottom: 5px;
+        }
+        
+
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #ff9800;
+        }
+        
+        .footer-about p {
+            margin-bottom: 20px;
+            color: #aaa;
+        }
+        
+        .footer-links h3, .footer-contact h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #ff9800;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            color: #aaa;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: #ff9800;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: #ff9800;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="pizza slice"></i>
+                <h1>NoicePizza</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#menu">Меню</a></li>
+                    <li><a href="#advantages">Преимущества</a></li>
+                    <li><a href="#order">Заказ</a></li>
+                </ul>
+            </nav>
+            <button class="order-btn" onclick="scrollToOrder()">Заказать сейчас</button>
+        </div>
+    </header>
+
+
+    <main>
+
+        <section id="home" class="hero">
+            <div class="container">
+                <h2>Самая вкусная пицца с доставкой на дом</h2>
+                <p>Быстрая доставка горячей пиццы к вашей двер Мы используем только свежие ингредиенты</p>
+                <button class="order-btn" onclick="scrollToOrder()">Сделать заказ</button>
+            </div>
+        </section>
+
+
+<section id="menu">
+            <div class="container">
+                <div class="section title">
+                    <h2>Наше меню</h2>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-card">
+                        <img src="https://user36270.clients-cdnnow.ru/1700231566892-350x253.jpeg" alt="Пепперони" class="menu-img">
+                        <div class="menu content">
+                            <h3>Пепперони</h3>
+                            <p>Томатный соус, сыр моцарелла, пепперони</p>
+                            <div class="price">
+                                <span>450р</span>
+                                <button class="order-btn" data-pizza="Пепперони">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-card">
+                        <img src="https://prosushi.ru/cache/iiko_img/526499db-2086-4783-9747-901bec82409e_012c5d796374346d8c62579f2e684b61__big__1040x715.jpg" alt="Маргарита" class="menu-img">
+                        <div class="menu content">
+                            <h3>Маргарита</h3>
+                            <p>Томатный соус сыр моцарелла свежие томаты базилик</p>
+                            <div class="price">
+                                <span>390р</span>
+                                <button class="order-btn" data-pizza="Маргарита">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-card">
+                        <img src="https://exa-pizza.ru/files/products/gavajskaya.1800x1200.jpg" alt="Гавайская" class="menu-img">
+                        <div class="menu content">
+                            <h3>Гавайская</h3>
+                            <p>Томатный соус сыр моцарелла ветчина ананасы</p>
+                            <div class="price">
+                                <span>480р</span>
+                                <button class="order-btn" data-pizza="Гавайская">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu card">
+                        <img src="https://user36270.clients-cdnnow.ru/1743597287728-350x253.jpeg" alt="Четыре сыра" class="menu img">
+                        <div class="menu content">
+                            <h3>Четыре сына</h3>
+                            <p>Сливочный соус сыр моцарелла пармезан горгонзола чеддер</p>
+                            <div class="price">
+                                <span>520p</span>
+                                <button class="order-btn" data-pizza="Четыре сыра">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="advantages">
+            <div class="container">
+                <div class="section title">
+                    <h2>Почему выбирают нас</h2>
+                </div>
+                <div class="advantages">
+                    <div class="advantage item">
+                        <i class="blablableble"></i>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставляем пиццу за 30 минут или дарим скидку на следующий заказ</p>
+                    </div>
+                    
+                    <div class="advantage item">
+                        <i class="producti"></i>
+                        <h3>Свежие ингредиенты</h3>
+<p>Используем только натуральные и свежие продукты</p>
+                    </div>
+                    
+                    <div class="advantage item">
+                        <i class="dengi"></i>
+                        <h3>Доступные цены</h3>
+                        <p>Высокое качество по разумной цене для каждого</p>
+                    </div>
+                    
+                    <div class="advantageitem">
+                        <i class="povara"></i>
+                        <h3>Лучшие повара</h3>
+                        <p>Мама</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="order">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Заказать пиццу</h2>
+                </div>
+                <div class="order-container">
+                    <form id="orderForm">
+                        <div class="pizza-select">
+                            <div class="pizza-v" data-pizza="Пепперони" onclick="selectPizza('Пепперони', 450)">
+                                <h4>Пепперони</h4>
+                                <p>450р</p>
+                            </div>
+                            <div class="pizza-v" data-pizza="Маргарита" onclick="selectPizza('Маргарита', 390)">
+                                <h4>Маргарита</h4>
+                                <p>390р</p>
+                            </div>
+                            <div class="pizza-v" data-pizza="Гавайская" onclick="selectPizza('Гавайская', 480)">
+                                <h4>Гавайская</h4>
+                                <p>480р</p>
+                            </div>
+                            <div class="pizza-v" data-pizza="Четыре сыра" onclick="selectPizza('Четыре сыра', 520)">
+                                <h4>Четыре сына</h4>
+                                <p>520р</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="pizza-type">Выбранная пицца:</label>
+                            <input type="text" id="pizza-type" class="form-control" value="Пепперони" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="name">Ваше имя:</label>
+                            <input type="text" id="name" class="form-control" placeholder="Введите ваше имя">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Адрес доставки:</label>
+                            <input type="text" id="address" class="form-control" placeholder="Введите адрес доставки">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Телефон:</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Введите ваш телефон">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="comments">Комментарий к заказу:</label>
+                            <textarea id="comments" class="form-control" rows="3" placeholder="Дополнительные пожелания"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="order-btn" style="width: 100%; font-size: 18px; padding: 15px;">
+                            Оформить заказ
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="pizza slice"></i> NoicePizza
+
+                    </div>
+                </div>
+                
+#попозже№
+
+                
+                <div class="footer-contact">
+                    <h3>Контакты</h3>
+                    <p><i class="adress"></i> г. Кахань ул Пиццерийная 12</p>
+                    <p><i class="phone"></i> +7 79797979797979</p>
+                    <p><i class="mail"></i> info@noicepizza.ru</p>
+                    <p><i class="clock"></i> Ежедневно с 10 до 23</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+            </div>
+        </div>
+    </footer>
+
+    <script>
+---
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+
+        function selectPizza(pizzaName, price) {
+
+            document.querySelectorAll('.pizza-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+
+            const selectedOption = document.querySelector(pizza-option[data-pizza="${pizzaName}"]);
+            selectedOption.classList.add('selected');
+            
+
+            document.ae('pizza-type').value = pizzaName;
+        }
+        
+
+        document.addEventListener('DOMContentLoaded', function() {
+            selectPizza('Пепперони', 450);
+            
+
+            document.querySelectorAll('.menu-card .order-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const pizzaName = this.getAttribute('data-pizza');
+                    selectPizza(pizzaName, 0);
+                    
+
+                    document.ae('order').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+});
+            });
+        });
+        
+
+        function scrollToOrder() {
+            document.ae('order').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+
+        document.ae('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.ae('name').value;
+            const pizza = document.ae('pizza-type').value;
+            
+
+            
+
+        });
+    </script>
+</body>
+</html>
